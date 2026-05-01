@@ -1,0 +1,56 @@
+# Default configuration for the PdM pipeline
+seed: 42
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  subsets: [FD001, FD002, FD003, FD004]
+  rul_cap: 125              # Piece-wise linear RUL cap (Heimes 2008)
+  failure_horizon: 30       # Failure-within-N-cycles for classification target
+  drop_constant_sensors: true
+  per_condition_norm:
+    FD002: true             # Six operating conditions -> condition-aware norm
+    FD004: true
+windowing:
+  window_size: 30
+  stride: 1
+training:
+  batch_size: 256
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 1.0e-5
+  patience: 6
+  val_fraction: 0.2
+models:
+  enabled:
+    - logreg
+    - random_forest
+    - cnn1d
+    - lstm
+    - gru
+  random_forest:
+    n_estimators: 200
+    max_depth: 16
+    n_jobs: -1
+  cnn1d:
+    channels: [32, 64, 64]
+    kernel_sizes: [7, 5, 3]
+    dropout: 0.2
+    fc: [64]
+  lstm:
+    hidden: 64
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: false
+  gru:
+    hidden: 64
+    num_layers: 2
+    dropout: 0.2
+streaming:
+  rul_alert_threshold: 25   # cycles
+  prob_alert_threshold: 0.5
+  warmup_cycles: 30
+output:
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  results_file: reports/results.json

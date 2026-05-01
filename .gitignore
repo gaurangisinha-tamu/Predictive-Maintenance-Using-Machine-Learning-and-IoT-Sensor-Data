@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+# Large trained-model artefacts (regenerable from scripts/run_all.py).
+# Keep this rule if you want a small repo; otherwise change it to ignore
+# only rf_*.joblib and let the small CNN/LSTM/GRU/logreg files push.
+pdm_project/models/
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
