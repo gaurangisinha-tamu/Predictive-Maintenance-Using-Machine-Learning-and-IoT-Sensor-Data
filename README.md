@@ -1,6 +1,6 @@
 # Predictive Maintenance with Machine Learning and IoT Sensor Data
 
-End-to-end implementation of the Directed Studies project proposed by
+End-to-end implementation of the Directed Studies project for Spring 2026 proposed by
 **Gaurangi Sinha** under the supervision of **Prof. Duncan M. Walker**
 (Texas A&M, Computer Science). The codebase delivers all five proposed
 objectives:
